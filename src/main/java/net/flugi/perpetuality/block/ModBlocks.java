@@ -2,7 +2,9 @@ package net.flugi.perpetuality.block;
 
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.flugi.perpetuality.Perpetuality;
+import net.flugi.perpetuality.block.custom.BlackLight;
 import net.flugi.perpetuality.block.custom.PotBlock;
+import net.flugi.perpetuality.block.custom.StibicDust;
 import net.flugi.perpetuality.block.custom.VeiledBlock;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
@@ -22,17 +24,40 @@ public class ModBlocks {
 
 
     //:: NOT YET :://
-    public static final Block BLOCK_PARADIGM = register(
-            "block_paradigm",
+    public static final Block PARADIGM = register(
+            "paradigm",
             VeiledBlock.of(true),
             AbstractBlock.Settings.create()
-                    //.suffocates(Blocks::never)
-                    .blockVision(Blocks::never)
+                    .suffocates(VeiledBlock.SUFFOCATION_PREDICATE)
+                    .blockVision(VeiledBlock.SUFFOCATION_PREDICATE)
+                    .nonOpaque()
                     .strength(0.5f)
                     , true
     );
+
+    public static final Block SIMULACRUM = register(
+            "simulacrum",
+            VeiledBlock.of(false),
+            AbstractBlock.Settings.create()
+                    .suffocates(VeiledBlock.SUFFOCATION_PREDICATE)
+                    .blockVision(VeiledBlock.SUFFOCATION_PREDICATE)
+                    .nonOpaque()
+                    .strength(0.5f)
+            , true
+    );
+
     //:: YOU'LL HAVE TO WAIT AND SEE :://
 
+
+    public static final Block BLACKLIGHT = register("blacklight", BlackLight::new, AbstractBlock.Settings.create()
+            .sounds(BlockSoundGroup.LANTERN).ticksRandomly(),
+            true
+    );
+
+    public static final Block STIBIC_DUST = register("stibic_dust", StibicDust::new,AbstractBlock.Settings.create()
+            .replaceable().noCollision(),
+            true
+    );
 
 
     //loot table of pot not really working ):
@@ -70,7 +95,7 @@ public class ModBlocks {
 
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.BUILDING_BLOCKS)
                 .register((itemGroup) -> {
-                    itemGroup.add(ModBlocks.BLOCK_PARADIGM.asItem());
+                    itemGroup.add(ModBlocks.PARADIGM.asItem());
                 });
 
         Perpetuality.LOGGER.info("geristering blocks for perpetuah");

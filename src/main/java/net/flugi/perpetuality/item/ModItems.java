@@ -4,7 +4,10 @@ import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.flugi.perpetuality.Perpetuality;
 import net.flugi.perpetuality.block.ModBlocks;
+import net.flugi.perpetuality.component.ModComponents;
+import net.flugi.perpetuality.item.custom.BrokenCompassItem;
 import net.flugi.perpetuality.item.custom.CrockPotItem;
+import net.flugi.perpetuality.item.custom.HollowLanternItem;
 import net.minecraft.item.*;
 import net.minecraft.registry.*;
 import net.minecraft.text.Text;
@@ -60,11 +63,12 @@ public class ModItems {
 
 
 
-    public static final  Item CROCKPOT = register("crockpot", CrockPotItem::new, new Item.Settings()
+    public static final  Item CROCKPOT = register("crockpot", CrockPotItem::new, new Item.Settings());
 
-    );
+    public static final  Item BROKEN_COMPASS = register("broken_compass", BrokenCompassItem::new,new Item.Settings());
 
-
+    public static final Item HOLLOW_LANTERN = register("hollow_lantern", HollowLanternItem::new,
+            new Item.Settings().component(ModComponents.ACTIVE_FLAME, false));
 
     public  static <T extends Item> T register(String name, Function<Item.Settings, T> itemFactory, Item.Settings settings) {
 
@@ -105,7 +109,8 @@ public class ModItems {
                 entries.add(ModItems.DIRT_STEW);
                 entries.add(ModItems.BREAD_SOUP);
                 //entries.add(ModItems.LANTERN);
-                entries.add(ModBlocks.BLOCK_PARADIGM.asItem());
+                entries.add(ModBlocks.PARADIGM.asItem());
+                entries.add(ModBlocks.SIMULACRUM.asItem());
             })))
             .build();
 

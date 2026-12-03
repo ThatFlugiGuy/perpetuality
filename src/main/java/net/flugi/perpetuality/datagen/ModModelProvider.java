@@ -3,6 +3,7 @@ package net.flugi.perpetuality.datagen;
 
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.flugi.perpetuality.block.ModBlocks;
 import net.flugi.perpetuality.item.ModItems;
 import net.minecraft.client.data.BlockStateModelGenerator;
 import net.minecraft.client.data.ItemModelGenerator;
@@ -15,7 +16,7 @@ public class ModModelProvider extends FabricModelProvider {
 
     @Override
     public void generateBlockStateModels(BlockStateModelGenerator blockStateModelGenerator) {
-
+        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.SIMULACRUM);
     }
 
     @Override
@@ -36,6 +37,7 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerator.register(ModItems.PORRIDGE, Models.GENERATED);
         itemModelGenerator.register(ModItems.SWEET_BERRY_COMPOTE, Models.GENERATED);
         itemModelGenerator.register(ModItems.DIRT_STEW,Models.GENERATED);
+        itemModelGenerator.register(ModItems.BROKEN_COMPASS,Models.GENERATED);
     }
 
     @Override

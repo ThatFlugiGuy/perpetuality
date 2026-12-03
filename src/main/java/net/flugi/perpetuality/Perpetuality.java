@@ -2,10 +2,16 @@ package net.flugi.perpetuality;
 
 import net.fabricmc.api.ModInitializer;
 
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
 import net.fabricmc.fabric.api.particle.v1.FabricParticleTypes;
+import net.flugi.perpetuality.attachment.Focus;
+import net.flugi.perpetuality.attachment.ModDataAttachments;
 import net.flugi.perpetuality.block.ModBlocks;
 import net.flugi.perpetuality.block.entity.ModBlockEntities;
+import net.flugi.perpetuality.effect.ModEffects;
 import net.flugi.perpetuality.item.ModFoodComponents;
 import net.flugi.perpetuality.item.ModItems;
 import net.flugi.perpetuality.recipe.ModRecipes;
@@ -25,6 +31,8 @@ import net.minecraft.util.Identifier;
 import org.apache.commons.lang3.NotImplementedException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import java.util.Random;
 import java.util.function.Supplier;
 
 public class Perpetuality implements ModInitializer {
@@ -66,9 +74,28 @@ public class Perpetuality implements ModInitializer {
 		ModRecipes.initialize();
 		ModBlockEntities.initialize();
 		ModSounds.init();
+		ModDataAttachments.init();
+		ModEffects.init();
 
 
 		Registry.register(Registries.PARTICLE_TYPE, Perpetuality.id("boil_particle"), BOIL_PARTICLE);
+
+
+		ServerPlayerEvents.JOIN.register((player) -> {
+
+
+			if (! player.hasAttached(ModDataAttachments.FUN)) {
+				Random r = new Random();
+
+				player.setAttached(ModDataAttachments.FUN,r.nextInt(100));
+				Focus.get(player).setMaxFocus((5*60*20+ player.getAttached(ModDataAttachments.FUN)));
+			}
+			Perpetuality.LOGGER.info("Fun: "+ String.valueOf(player.getAttached(ModDataAttachments.FUN)));
+			Perpetuality.LOGGER.info("Focus: "+ String.valueOf(Focus.get(player).getCurrentFocus()));
+			Perpetuality.LOGGER.info("MAX Focus: "+ String.valueOf(Focus.get(player).getMaxFocus()));
+		});
+
+
 
 		LOGGER.info("evil soup evil soup evil soup evil soup evil soup evil soup");
 	}

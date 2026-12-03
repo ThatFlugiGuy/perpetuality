@@ -32,10 +32,15 @@ public class ModLangProvider extends FabricLanguageProvider {
         translationBuilder.add("item.perpetuality.glow_berry_compote","Glow Berry Compote");
         translationBuilder.add("item.perpetuality.sweet_berry_compote","Sweet Berry Compote");
         translationBuilder.add("item.perpetuality.fruit_compote","Fruit Compote");
+        translationBuilder.add("item.perpetuality.broken_compass","Broken Compass");
+
 
         translationBuilder.add("itemToolTip.perpetuality.crockpot_item","Place over a campfire to start cooking");
+        translationBuilder.add("itemToolTip.perpetuality.broken_compass", "A broken compass, its not of much use.");
 
-        translationBuilder.add("block.perpetuality.block_paradigm", "Paradigm");
+
+        translationBuilder.add("block.perpetuality.paradigm", "Paradigm");
+        translationBuilder.add("block.perpetuality.simulacrum", "Simulacrum");
 
         translationBuilder.add("itemGroup.perpetuality","Perpetuality");
 

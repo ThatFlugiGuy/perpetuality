@@ -2,6 +2,7 @@ package net.flugi.perpetuality.block.custom;
 
 
 import net.minecraft.block.*;
+import net.minecraft.block.entity.ShulkerBoxBlockEntity;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.util.shape.VoxelShapes;
@@ -23,7 +24,11 @@ public class VeiledBlock extends TransparentBlock {
     //:: CONTRADICTORY :://
 
     public VeiledBlock(Settings settings, boolean hidden) {
-        super(settings);
+        super(settings
+                .suffocates(VeiledBlock.SUFFOCATION_PREDICATE)
+                .blockVision(VeiledBlock.SUFFOCATION_PREDICATE)
+                .nonOpaque()
+        );
         this.hidden = hidden;
     }
 
@@ -60,17 +65,16 @@ public class VeiledBlock extends TransparentBlock {
 
     public static Function<BlockState, BlockRenderType> cb = null;
 
+    public static final AbstractBlock.ContextPredicate SUFFOCATION_PREDICATE = (state, world, pos) -> solid.get();
+
     @Override
     protected BlockRenderType getRenderType(BlockState state) {
         cb = STATE -> solid.get() ^ hidden ? BlockRenderType.INVISIBLE : BlockRenderType.MODEL;
-        if (cb != null) return cb.apply(state);
-        return super.getRenderType(state);
+        return cb.apply(state);
     }
 
-    @Override
-    protected float getMaxHorizontalModelOffset() {
-        return super.getMaxHorizontalModelOffset();
-    }
+
+
 
 
 }
