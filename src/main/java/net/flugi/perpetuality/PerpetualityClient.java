@@ -45,10 +45,10 @@ public class PerpetualityClient implements ClientModInitializer {
 
         ItemTooltipCallback.EVENT.register(((itemStack, tooltipContext, tooltipType, list) -> {
             if (itemStack.getItem()== ModItems.CROCKPOT) {
-                list.add(Text.translatable("itemToolTip.perpetuality.crockpot_item").formatted(Formatting.GRAY));
+                list.add(1,Text.translatable("itemToolTip.perpetuality.crockpot_item").formatted(Formatting.GRAY));
             }
             if (itemStack.getItem()== ModItems.BROKEN_COMPASS) {
-                list.add(Text.translatable("itemToolTip.perpetuality.broken_compass").formatted(Formatting.GRAY));
+                list.add(0,Text.translatable("itemToolTip.perpetuality.broken_compass").formatted(Formatting.GRAY));
             }
         }));
 

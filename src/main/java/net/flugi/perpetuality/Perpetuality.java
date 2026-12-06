@@ -1,10 +1,7 @@
 package net.flugi.perpetuality;
 
 import net.fabricmc.api.ModInitializer;
-
-import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
 import net.fabricmc.fabric.api.particle.v1.FabricParticleTypes;
 import net.flugi.perpetuality.attachment.Focus;
@@ -27,7 +24,6 @@ import net.minecraft.particle.SimpleParticleType;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.util.Identifier;
-
 import org.apache.commons.lang3.NotImplementedException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -83,13 +79,9 @@ public class Perpetuality implements ModInitializer {
 
 		ServerPlayerEvents.JOIN.register((player) -> {
 
+			Random r = new Random();
 
-			if (! player.hasAttached(ModDataAttachments.FUN)) {
-				Random r = new Random();
-
-				player.setAttached(ModDataAttachments.FUN,r.nextInt(100));
-				Focus.get(player).setMaxFocus((5*60*20+ player.getAttached(ModDataAttachments.FUN)));
-			}
+			Focus.get(player).setMaxFocus((60*20+ player.getAttachedOrCreate(ModDataAttachments.FUN,() -> r.nextInt(100))));
 			Perpetuality.LOGGER.info("Fun: "+ String.valueOf(player.getAttached(ModDataAttachments.FUN)));
 			Perpetuality.LOGGER.info("Focus: "+ String.valueOf(Focus.get(player).getCurrentFocus()));
 			Perpetuality.LOGGER.info("MAX Focus: "+ String.valueOf(Focus.get(player).getMaxFocus()));

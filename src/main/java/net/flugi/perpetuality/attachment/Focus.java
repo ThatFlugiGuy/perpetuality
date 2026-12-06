@@ -8,13 +8,14 @@ import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.flugi.perpetuality.Perpetuality;
 import net.flugi.perpetuality.component.ModComponents;
 import net.flugi.perpetuality.effect.ModEffects;
+import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.network.codec.PacketCodecs;
 import net.minecraft.util.Hand;
 
 public class Focus {
 
-    // all of this shit if probably unoptimised ,, needs testing
+    // all of this shit if probably unoptimized ,, needs testing
 
 
 
@@ -24,7 +25,6 @@ public class Focus {
             builder -> builder
                     .persistent(Codec.INT)
                     .copyOnDeath()
-                    .initializer(() ->  60*20)
                     .syncWith(PacketCodecs.INTEGER, AttachmentSyncPredicate.all())
     );
 
@@ -32,7 +32,6 @@ public class Focus {
             Perpetuality.id("current_focus"),
             builder -> builder
                     .persistent(Codec.INT)
-                    .initializer(MAX_FOCUS.initializer())
                     .syncWith(PacketCodecs.INTEGER, AttachmentSyncPredicate.all())
     );
 
@@ -61,12 +60,13 @@ public class Focus {
 
     public record FocusData(AttachmentTarget target) {
         public int getCurrentFocus() {
-            return this.target.getAttachedOrElse(CURRENT_FOCUS, this.getMaxFocus());
+            return this.target.getAttachedOrCreate(CURRENT_FOCUS, this::getMaxFocus);
         }
 
         public void incrementCurrentFocus(int val) {
-            this.target.getAttachedOrCreate(CURRENT_FOCUS);
-            this.target.modifyAttached(CURRENT_FOCUS, currentFocus -> currentFocus+val);
+                this.target.getAttachedOrCreate(CURRENT_FOCUS, this::getMaxFocus);
+                this.target.modifyAttached(CURRENT_FOCUS, currentFocus -> currentFocus + val);
+
         }
 
         public void setCurrentFocus(int value) {
@@ -75,7 +75,7 @@ public class Focus {
 
 
         public int getMaxFocus() {
-            return this.target.getAttachedOrCreate(MAX_FOCUS); // 5*60 secs * 20 ticks * 2
+            return this.target.getAttachedOrCreate(MAX_FOCUS, () ->  60*20 + target.getAttached(ModDataAttachments.FUN)); // 5*60 secs * 20 ticks * 2
         }
 
         public void setMaxFocus(int value) {
@@ -136,7 +136,6 @@ public class Focus {
                     incrementCurrentFocus(1);
                 }
                 //Perpetuality.LOGGER.info("cooldown "+String.valueOf(getFocusCooldown()));
-
 
 
             }
