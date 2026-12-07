@@ -15,14 +15,13 @@ import net.flugi.perpetuality.block.custom.VeiledBlock;
 import net.flugi.perpetuality.client.particle.BoilingWaterParticle;
 import net.flugi.perpetuality.client.rendering.HudRenderingEntrypoint;
 import net.flugi.perpetuality.item.ModItems;
-import net.minecraft.block.BlockRenderType;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.color.world.BiomeColors;
-import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.client.render.BlockRenderLayer;
-import net.minecraft.client.world.ClientWorld;
-import net.minecraft.text.Text;
-import net.minecraft.util.Formatting;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.BiomeColors;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
+import net.minecraft.network.chat.Component;
 
 public class PerpetualityClient implements ClientModInitializer {
 
@@ -35,36 +34,36 @@ public class PerpetualityClient implements ClientModInitializer {
 
 
         ColorProviderRegistry.BLOCK.register(
-                (state, world, pos, tintIndex) -> world != null && pos != null ? BiomeColors.getWaterColor(world, pos) : -1,
+                (state, world, pos, tintIndex) -> world != null && pos != null ? BiomeColors.getAverageWaterColor(world, pos) : -1,
                 ModBlocks.CROCKPOT_BLOCK);
 
-        BlockRenderLayerMap.putBlock(ModBlocks.CROCKPOT_BLOCK, BlockRenderLayer.TRANSLUCENT);
+        BlockRenderLayerMap.putBlock(ModBlocks.CROCKPOT_BLOCK, ChunkSectionLayer.TRANSLUCENT);
 
 
         ParticleFactoryRegistry.getInstance().register(Perpetuality.BOIL_PARTICLE, BoilingWaterParticle.Factory::new);
 
         ItemTooltipCallback.EVENT.register(((itemStack, tooltipContext, tooltipType, list) -> {
             if (itemStack.getItem()== ModItems.CROCKPOT) {
-                list.add(1,Text.translatable("itemToolTip.perpetuality.crockpot_item").formatted(Formatting.GRAY));
+                list.add(1,Component.translatable("itemToolTip.perpetuality.crockpot_item").withStyle(ChatFormatting.GRAY));
             }
             if (itemStack.getItem()== ModItems.BROKEN_COMPASS) {
-                list.add(0,Text.translatable("itemToolTip.perpetuality.broken_compass").formatted(Formatting.GRAY));
+                list.add(0,Component.translatable("itemToolTip.perpetuality.broken_compass").withStyle(ChatFormatting.GRAY));
             }
         }));
 
 
 
-        MinecraftClient client = MinecraftClient.getInstance();
+        Minecraft client = Minecraft.getInstance();
         Perpetuality.interiority = () -> client.player;
         VeiledBlock.solid = ModDataAttachments::solidify;
-        BlockRenderLayerMap.putBlock(ModBlocks.PARADIGM, BlockRenderLayer.CUTOUT);
+        BlockRenderLayerMap.putBlock(ModBlocks.PARADIGM, ChunkSectionLayer.CUTOUT);
 
 
         ClientTickEvents.END_WORLD_TICK.register(world -> {
 
             if (hasInsight != Perpetuality.self().getAttachedOrCreate(ModDataAttachments.INSIGHT)) {
 
-                client.worldRenderer.reload();
+                client.levelRenderer.allChanged();
 
                 hasInsight = Perpetuality.self().getAttachedOrCreate(ModDataAttachments.INSIGHT);
             }
@@ -78,14 +77,14 @@ public class PerpetualityClient implements ClientModInitializer {
 
 
 
-    public static ClientWorld world() {
-        return MinecraftClient.getInstance().world;
+    public static ClientLevel world() {
+        return Minecraft.getInstance().level;
     }
 
 
 
-    public static ClientPlayerEntity player() {
-        return MinecraftClient.getInstance().player;
+    public static LocalPlayer player() {
+        return Minecraft.getInstance().player;
     }
 
 

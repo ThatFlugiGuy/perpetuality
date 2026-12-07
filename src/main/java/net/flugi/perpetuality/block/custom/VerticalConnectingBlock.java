@@ -1,33 +1,31 @@
 package net.flugi.perpetuality.block.custom;
 
 import net.flugi.perpetuality.Perpetuality;
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
-import net.minecraft.server.world.ServerWorld;
-import net.minecraft.state.StateManager;
-import net.minecraft.state.property.BooleanProperty;
-import net.minecraft.state.property.EnumProperty;
-import net.minecraft.state.property.Properties;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Direction;
-import net.minecraft.util.math.random.Random;
-import net.minecraft.world.WorldView;
-import net.minecraft.world.tick.ScheduledTickView;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 
 public class VerticalConnectingBlock extends Block {
 
-    public static final BooleanProperty UP = BooleanProperty.of("up");
-    public static final BooleanProperty DOWN = BooleanProperty.of("down");
+    public static final BooleanProperty UP = BooleanProperty.create("up");
+    public static final BooleanProperty DOWN = BooleanProperty.create("down");
 
 
-    public VerticalConnectingBlock(Settings settings) {
+    public VerticalConnectingBlock(Properties settings) {
         super(settings);
-        this.setDefaultState(this.stateManager.getDefaultState().with(UP, false).with(DOWN,false));
+        this.registerDefaultState(this.stateDefinition.any().setValue(UP, false).setValue(DOWN,false));
     }
 
 
     @Override
-    protected void scheduledTick(BlockState state, ServerWorld world, BlockPos pos, Random random) {
+    protected void tick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random) {
         /*
         if (world.getBlockState(pos.up()).isOf(this)) {
             world.setBlockState(pos, state.with(UP, true), Block.SKIP_REDRAW_AND_BLOCK_ENTITY_REPLACED_CALLBACK);
@@ -41,30 +39,30 @@ public class VerticalConnectingBlock extends Block {
             world.setBlockState(pos, state.with(DOWN, false), Block.SKIP_REDRAW_AND_BLOCK_ENTITY_REPLACED_CALLBACK);
         }*/
 
-        super.scheduledTick(state, world, pos, random);
+        super.tick(state, world, pos, random);
     }
 
     @Override
-    protected BlockState getStateForNeighborUpdate(
+    protected BlockState updateShape(
             BlockState state,
-            WorldView world,
-            ScheduledTickView tickView,
+            LevelReader world,
+            ScheduledTickAccess tickView,
             BlockPos pos,
             Direction direction,
             BlockPos neighborPos,
             BlockState neighborState,
-            Random random
+            RandomSource random
     ) {
         //Perpetuality.LOGGER.info(String.valueOf(world.getBlockState(pos.up()).isOf(this)));
 
-        if (world.getBlockState(pos.up()).isOf(this)) {
-            return state.with(UP,true);
-        } else if (world.getBlockState(pos.down()).isOf(this)) {
-            return state.with(DOWN,true);
-        } else if (!world.getBlockState(pos.down()).isOf(this)) {
-            return state.with(DOWN,false);
+        if (world.getBlockState(pos.above()).is(this)) {
+            return state.setValue(UP,true);
+        } else if (world.getBlockState(pos.below()).is(this)) {
+            return state.setValue(DOWN,true);
+        } else if (!world.getBlockState(pos.below()).is(this)) {
+            return state.setValue(DOWN,false);
         } else {
-            return state.with(UP,false);
+            return state.setValue(UP,false);
         }
 
         //return super.getStateForNeighborUpdate(state, world, tickView, pos, direction, neighborPos, neighborState, random);
@@ -75,7 +73,7 @@ public class VerticalConnectingBlock extends Block {
 
 
     @Override
-    protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(UP).add(DOWN);
     }
 

@@ -8,10 +8,9 @@ import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.flugi.perpetuality.Perpetuality;
 import net.flugi.perpetuality.component.ModComponents;
 import net.flugi.perpetuality.effect.ModEffects;
-import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.network.codec.PacketCodecs;
-import net.minecraft.util.Hand;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
 
 public class Focus {
 
@@ -25,14 +24,14 @@ public class Focus {
             builder -> builder
                     .persistent(Codec.INT)
                     .copyOnDeath()
-                    .syncWith(PacketCodecs.INTEGER, AttachmentSyncPredicate.all())
+                    .syncWith(ByteBufCodecs.INT, AttachmentSyncPredicate.all())
     );
 
     private static final AttachmentType<Integer> CURRENT_FOCUS = AttachmentRegistry.create(
             Perpetuality.id("current_focus"),
             builder -> builder
                     .persistent(Codec.INT)
-                    .syncWith(PacketCodecs.INTEGER, AttachmentSyncPredicate.all())
+                    .syncWith(ByteBufCodecs.INT, AttachmentSyncPredicate.all())
     );
 
 
@@ -42,7 +41,7 @@ public class Focus {
             builder -> builder
                     .initializer(() -> false)
                     .persistent(Codec.BOOL)
-                    .syncWith(PacketCodecs.BOOLEAN, AttachmentSyncPredicate.all())
+                    .syncWith(ByteBufCodecs.BOOL, AttachmentSyncPredicate.all())
     );
 
     public static final AttachmentType<Boolean> FOCUS_COOLDOWN = AttachmentRegistry.create(
@@ -50,7 +49,7 @@ public class Focus {
             builder -> builder
                     .initializer(() -> false)
                     .persistent(Codec.BOOL)
-                    .syncWith(PacketCodecs.BOOLEAN, AttachmentSyncPredicate.all())
+                    .syncWith(ByteBufCodecs.BOOL, AttachmentSyncPredicate.all())
     );
 
 
@@ -99,20 +98,20 @@ public class Focus {
         }
 
         public void updateFocused() {
-            if (this.target instanceof PlayerEntity player) {
+            if (this.target instanceof Player player) {
 
                 // yea
-                boolean carryingItemWithFlame = Boolean.TRUE.equals(player.getStackInHand(Hand.MAIN_HAND).get(ModComponents.ACTIVE_FLAME))
-                        || Boolean.TRUE.equals(player.getStackInHand(Hand.OFF_HAND).get(ModComponents.ACTIVE_FLAME));
+                boolean carryingItemWithFlame = Boolean.TRUE.equals(player.getItemInHand(InteractionHand.MAIN_HAND).get(ModComponents.ACTIVE_FLAME))
+                        || Boolean.TRUE.equals(player.getItemInHand(InteractionHand.OFF_HAND).get(ModComponents.ACTIVE_FLAME));
 
-                setFocused(player.hasStatusEffect(ModEffects.TRUE_BLINDNESS) && !getFocusCooldown() && carryingItemWithFlame);
+                setFocused(player.hasEffect(ModEffects.TRUE_BLINDNESS) && !getFocusCooldown() && carryingItemWithFlame);
 
             }
         }
 
 
         public void updateFocus() {
-            if (this.target instanceof PlayerEntity player) {
+            if (this.target instanceof Player player) {
 
                 updateFocused();
                 if (getCurrentFocus() <= 0) {

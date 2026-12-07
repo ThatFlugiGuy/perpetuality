@@ -5,9 +5,9 @@ import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.flugi.perpetuality.block.ModBlocks;
 import net.flugi.perpetuality.item.ModItems;
-import net.minecraft.client.data.BlockStateModelGenerator;
-import net.minecraft.client.data.ItemModelGenerator;
-import net.minecraft.client.data.Models;
+import net.minecraft.client.data.models.BlockModelGenerators;
+import net.minecraft.client.data.models.ItemModelGenerators;
+import net.minecraft.client.data.models.model.ModelTemplates;
 
 public class ModModelProvider extends FabricModelProvider {
     public ModModelProvider(FabricDataOutput output) {
@@ -15,29 +15,29 @@ public class ModModelProvider extends FabricModelProvider {
     }
 
     @Override
-    public void generateBlockStateModels(BlockStateModelGenerator blockStateModelGenerator) {
-        blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.SIMULACRUM);
+    public void generateBlockStateModels(BlockModelGenerators blockStateModelGenerator) {
+        blockStateModelGenerator.createTrivialCube(ModBlocks.SIMULACRUM);
     }
 
     @Override
-    public void generateItemModels(ItemModelGenerator itemModelGenerator) {
-        itemModelGenerator.register(ModItems.PERPETUAL_STEW, Models.GENERATED);
-        itemModelGenerator.register(ModItems.MEAT_STEW, Models.GENERATED);
-        itemModelGenerator.register(ModItems.VEGETABLE_STEW, Models.GENERATED);
-        itemModelGenerator.register(ModItems.BORSCHT, Models.GENERATED);
-        itemModelGenerator.register(ModItems.BREAD_SOUP, Models.GENERATED);
-        itemModelGenerator.register(ModItems.APPLE_COMPOTE, Models.GENERATED);
-        itemModelGenerator.register(ModItems.CHORUS_COMPOTE, Models.GENERATED);
-        itemModelGenerator.register(ModItems.COCOA_CEREAL, Models.GENERATED);
-        itemModelGenerator.register(ModItems.FRUIT_COMPOTE, Models.GENERATED);
-        itemModelGenerator.register(ModItems.FRUIT_PORRIDGE, Models.GENERATED);
-        itemModelGenerator.register(ModItems.GLOW_BERRY_COMPOTE, Models.GENERATED);
-        itemModelGenerator.register(ModItems.KELP_STEW, Models.GENERATED);
-        itemModelGenerator.register(ModItems.MASHED_POTATOES, Models.GENERATED);
-        itemModelGenerator.register(ModItems.PORRIDGE, Models.GENERATED);
-        itemModelGenerator.register(ModItems.SWEET_BERRY_COMPOTE, Models.GENERATED);
-        itemModelGenerator.register(ModItems.DIRT_STEW,Models.GENERATED);
-        itemModelGenerator.register(ModItems.BROKEN_COMPASS,Models.GENERATED);
+    public void generateItemModels(ItemModelGenerators itemModelGenerator) {
+        itemModelGenerator.generateFlatItem(ModItems.PERPETUAL_STEW, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(ModItems.MEAT_STEW, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(ModItems.VEGETABLE_STEW, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(ModItems.BORSCHT, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(ModItems.BREAD_SOUP, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(ModItems.APPLE_COMPOTE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(ModItems.CHORUS_COMPOTE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(ModItems.COCOA_CEREAL, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(ModItems.FRUIT_COMPOTE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(ModItems.FRUIT_PORRIDGE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(ModItems.GLOW_BERRY_COMPOTE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(ModItems.KELP_STEW, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(ModItems.MASHED_POTATOES, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(ModItems.PORRIDGE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(ModItems.SWEET_BERRY_COMPOTE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(ModItems.DIRT_STEW,ModelTemplates.FLAT_ITEM);
+        itemModelGenerator.generateFlatItem(ModItems.BROKEN_COMPASS,ModelTemplates.FLAT_ITEM);
     }
 
     @Override

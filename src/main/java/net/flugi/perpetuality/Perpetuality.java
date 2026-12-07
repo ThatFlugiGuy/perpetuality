@@ -13,17 +13,17 @@ import net.flugi.perpetuality.item.ModFoodComponents;
 import net.flugi.perpetuality.item.ModItems;
 import net.flugi.perpetuality.recipe.ModRecipes;
 import net.flugi.perpetuality.sounds.ModSounds;
-import net.minecraft.component.DataComponentTypes;
-import net.minecraft.component.type.FoodComponent;
-import net.minecraft.component.type.FoodComponents;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.Item;
-import net.minecraft.item.Items;
-import net.minecraft.network.packet.CustomPayload;
-import net.minecraft.particle.SimpleParticleType;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.util.Identifier;
+import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.food.Foods;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import org.apache.commons.lang3.NotImplementedException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -36,16 +36,16 @@ public class Perpetuality implements ModInitializer {
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
 
-	public static Supplier<PlayerEntity> interiority = () -> {
+	public static Supplier<Player> interiority = () -> {
 		throw new NotImplementedException("attempted external self reference");
 	};
 
-	public static PlayerEntity self() {
+	public static Player self() {
 		return interiority.get();
 	}
 
-	public static <T extends CustomPayload> CustomPayload.Id<T> payloadId(String identififer) {
-		return new CustomPayload.Id<>(id(identififer));
+	public static <T extends CustomPacketPayload> CustomPacketPayload.Type<T> payloadId(String identififer) {
+		return new CustomPacketPayload.Type<>(id(identififer));
 	}
 
 
@@ -60,7 +60,7 @@ public class Perpetuality implements ModInitializer {
 
 		if (PerpetualityConfig.INSTANCE.vanilla_stew_rebalance) {
 			opStewRebalance(Items.MUSHROOM_STEW, 16, ModFoodComponents.MUSHROOM_STEW);
-			opStewRebalance(Items.RABBIT_STEW, 16, FoodComponents.RABBIT_STEW);
+			opStewRebalance(Items.RABBIT_STEW, 16, Foods.RABBIT_STEW);
 			opStewRebalance(Items.BEETROOT_SOUP, 16, ModFoodComponents.BEETROOT_SOUP);
 		}
 
@@ -74,7 +74,7 @@ public class Perpetuality implements ModInitializer {
 		ModEffects.init();
 
 
-		Registry.register(Registries.PARTICLE_TYPE, Perpetuality.id("boil_particle"), BOIL_PARTICLE);
+		Registry.register(BuiltInRegistries.PARTICLE_TYPE, Perpetuality.id("boil_particle"), BOIL_PARTICLE);
 
 
 		ServerPlayerEvents.JOIN.register((player) -> {
@@ -93,15 +93,15 @@ public class Perpetuality implements ModInitializer {
 	}
 
 	public static Identifier id(String path) {
-		return Identifier.of(MOD_ID, path);
+		return Identifier.fromNamespaceAndPath(MOD_ID, path);
 	}
 
-	public static void opStewRebalance(Item item, int count, FoodComponent foodComponent) {
+	public static void opStewRebalance(Item item, int count, FoodProperties foodComponent) {
 		DefaultItemComponentEvents.MODIFY.register(context -> {
 			context.modify(item, builder -> {
-				int maxCount = item.getMaxCount();
-				builder.add(DataComponentTypes.MAX_STACK_SIZE, Math.max(maxCount, count))
-						.add(DataComponentTypes.FOOD, foodComponent);
+				int maxCount = item.getDefaultMaxStackSize();
+				builder.set(DataComponents.MAX_STACK_SIZE, Math.max(maxCount, count))
+						.set(DataComponents.FOOD, foodComponent);
 			});
 		});
 	}

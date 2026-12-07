@@ -1,9 +1,8 @@
 package net.flugi.perpetuality.recipe;
 
-import net.minecraft.item.ItemStack;
-import net.minecraft.recipe.input.RecipeInput;
-
 import java.util.List;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeInput;
 
 public class PotRecipeInput implements RecipeInput {
 
@@ -25,7 +24,7 @@ public class PotRecipeInput implements RecipeInput {
     }
 
     @Override
-    public ItemStack getStackInSlot(int slot) {
+    public ItemStack getItem(int slot) {
         return this.stacks.get(slot);
     }
 

@@ -1,48 +1,48 @@
 package net.flugi.perpetuality.block.custom;
 
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.Blocks;
-import net.minecraft.block.ShapeContext;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityCollisionHandler;
-import net.minecraft.state.StateManager;
-import net.minecraft.state.property.IntProperty;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.shape.VoxelShape;
-import net.minecraft.util.shape.VoxelShapes;
-import net.minecraft.world.BlockView;
-import net.minecraft.world.World;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.InsideBlockEffectApplier;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class StibicDust extends VeiledBlock{
 
-    public static final IntProperty AMOUNT = IntProperty.of("amount",1,4);
-    public StibicDust(Settings settings) {
+    public static final IntegerProperty AMOUNT = IntegerProperty.create("amount",1,4);
+    public StibicDust(Properties settings) {
         super(settings
-                  .suffocates(Blocks::never)
-                  .blockVision(Blocks::never)
-                  .nonOpaque()
+                  .isSuffocating(Blocks::never)
+                  .isViewBlocking(Blocks::never)
+                  .noOcclusion()
 
                 , true);
-        this.setDefaultState(this.stateManager.getDefaultState().with(AMOUNT, 1));
+        this.registerDefaultState(this.stateDefinition.any().setValue(AMOUNT, 1));
     }
 
     @Override
-    protected void onEntityCollision(BlockState state, World world, BlockPos pos, Entity entity, EntityCollisionHandler handler, boolean bl) {
+    protected void entityInside(BlockState state, Level world, BlockPos pos, Entity entity, InsideBlockEffectApplier handler, boolean bl) {
 
-        super.onEntityCollision(state, world, pos, entity, handler, bl);
+        super.entityInside(state, world, pos, entity, handler, bl);
     }
 
     @Override
-    protected VoxelShape getCollisionShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
-        if (state.get(AMOUNT) == 4 && solid.get()) {
-            return VoxelShapes.fullCube();
+    protected VoxelShape getCollisionShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+        if (state.getValue(AMOUNT) == 4 && solid.get()) {
+            return Shapes.block();
         }
-        return VoxelShapes.empty();
+        return Shapes.empty();
     }
 
     @Override
-    protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(AMOUNT);
     }
 

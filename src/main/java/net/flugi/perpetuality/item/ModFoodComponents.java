@@ -1,82 +1,82 @@
 package net.flugi.perpetuality.item;
 
 
-import net.minecraft.component.type.ConsumableComponent;
-import net.minecraft.component.type.FoodComponent;
-import net.minecraft.entity.effect.StatusEffectInstance;
-import net.minecraft.entity.effect.StatusEffects;
-import net.minecraft.item.consume.ApplyEffectsConsumeEffect;
-import net.minecraft.item.consume.ClearAllEffectsConsumeEffect;
-import net.minecraft.item.consume.TeleportRandomlyConsumeEffect;
-import net.minecraft.item.consume.UseAction;
-import net.minecraft.sound.SoundEvents;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.ItemUseAnimation;
+import net.minecraft.world.item.component.Consumable;
+import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
+import net.minecraft.world.item.consume_effects.ClearAllStatusEffectsConsumeEffect;
+import net.minecraft.world.item.consume_effects.TeleportRandomlyConsumeEffect;
 
 public class ModFoodComponents {
 
-    public static final FoodComponent BEETROOT_SOUP = new FoodComponent.Builder()
+    public static final FoodProperties BEETROOT_SOUP = new FoodProperties.Builder()
             .nutrition(4).saturationModifier(0.4F).build();
-    public static final FoodComponent MUSHROOM_STEW = new FoodComponent.Builder()
+    public static final FoodProperties MUSHROOM_STEW = new FoodProperties.Builder()
             .nutrition(4).saturationModifier(0.4F).build();
 
-    public static final FoodComponent PERPETUAL_STEW = new FoodComponent.Builder()
+    public static final FoodProperties PERPETUAL_STEW = new FoodProperties.Builder()
             .nutrition(3).saturationModifier(0.4F).build();
-    public static final FoodComponent MEAT_STEW = new FoodComponent.Builder()
+    public static final FoodProperties MEAT_STEW = new FoodProperties.Builder()
             .nutrition(6).saturationModifier(0.7F).build();
-    public static final FoodComponent VEGETABLE_STEW = new FoodComponent.Builder()
+    public static final FoodProperties VEGETABLE_STEW = new FoodProperties.Builder()
             .nutrition(5).saturationModifier(0.4F).build();
-    public static final FoodComponent KELP_STEW = new FoodComponent.Builder()
+    public static final FoodProperties KELP_STEW = new FoodProperties.Builder()
             .nutrition(5).saturationModifier(0.6F).build();
-    public static final FoodComponent DIRT_STEW = new FoodComponent.Builder()
+    public static final FoodProperties DIRT_STEW = new FoodProperties.Builder()
             .nutrition(1).saturationModifier(0.1F).build();
-    public static final FoodComponent BORSCHT = new FoodComponent.Builder()
+    public static final FoodProperties BORSCHT = new FoodProperties.Builder()
             .nutrition(10).saturationModifier(0.7F).build();
-    public static final FoodComponent PORRIDGE = new FoodComponent.Builder()
+    public static final FoodProperties PORRIDGE = new FoodProperties.Builder()
             .nutrition(7).saturationModifier(0.2F).build();
-    public static final FoodComponent FRUIT_PORRIDGE = new FoodComponent.Builder()
+    public static final FoodProperties FRUIT_PORRIDGE = new FoodProperties.Builder()
             .nutrition(7).saturationModifier(0.6F).build();
-    public static final FoodComponent MASHED_POTATOES = new FoodComponent.Builder()
+    public static final FoodProperties MASHED_POTATOES = new FoodProperties.Builder()
             .nutrition(7).saturationModifier(0.4F).build();
-    public static final FoodComponent COCOA_CEREAL = new FoodComponent.Builder()
+    public static final FoodProperties COCOA_CEREAL = new FoodProperties.Builder()
             .nutrition(3).saturationModifier(0.4F).build();
-    public static final FoodComponent BREAD_SOUP = new FoodComponent.Builder()
+    public static final FoodProperties BREAD_SOUP = new FoodProperties.Builder()
             .nutrition(2).saturationModifier(0.5F).build();
-    public static final FoodComponent APPLE_COMPOTE = new FoodComponent.Builder()
+    public static final FoodProperties APPLE_COMPOTE = new FoodProperties.Builder()
             .nutrition(6).saturationModifier(0.5F).build();
-    public static final FoodComponent CHORUS_COMPOTE = new FoodComponent.Builder()
+    public static final FoodProperties CHORUS_COMPOTE = new FoodProperties.Builder()
             .nutrition(3).saturationModifier(0.5F).build();
-    public static final FoodComponent GLOW_BERRY_COMPOTE = new FoodComponent.Builder()
+    public static final FoodProperties GLOW_BERRY_COMPOTE = new FoodProperties.Builder()
             .nutrition(4).saturationModifier(0.5F).build();
-    public static final FoodComponent SWEET_BERRY_COMPOTE = new FoodComponent.Builder()
+    public static final FoodProperties SWEET_BERRY_COMPOTE = new FoodProperties.Builder()
             .nutrition(4).saturationModifier(0.5F).build();
-    public static final FoodComponent FRUIT_COMPOTE = new FoodComponent.Builder()
+    public static final FoodProperties FRUIT_COMPOTE = new FoodProperties.Builder()
             .nutrition(3).saturationModifier(0.5F).build();
 
 
-    public static final ConsumableComponent FOOD = food().build();
-    public static final ConsumableComponent DRINK = drink().build();
+    public static final Consumable FOOD = food().build();
+    public static final Consumable DRINK = drink().build();
 
-    public static final ConsumableComponent COCOA = food().consumeEffect(ClearAllEffectsConsumeEffect.INSTANCE).build();
-    public static final ConsumableComponent SPEED = drink()
-            .consumeEffect(new ApplyEffectsConsumeEffect(new StatusEffectInstance(StatusEffects.SPEED, 100, 0), 1F))
+    public static final Consumable COCOA = food().onConsume(ClearAllStatusEffectsConsumeEffect.INSTANCE).build();
+    public static final Consumable SPEED = drink()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.SPEED, 100, 0), 1F))
             .build();
-    public static final ConsumableComponent REGEN = drink()
-            .consumeEffect(new ApplyEffectsConsumeEffect(new StatusEffectInstance(StatusEffects.REGENERATION, 60, 0), 1F))
+    public static final Consumable REGEN = drink()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.REGENERATION, 60, 0), 1F))
             .build();
-    public static final ConsumableComponent GLOW = drink()
-            .consumeEffect(new ApplyEffectsConsumeEffect(new StatusEffectInstance(StatusEffects.GLOWING, 100, 0), 1F))
-            .build();
-
-    public static final ConsumableComponent CHORUS = drink().consumeEffect(new TeleportRandomlyConsumeEffect()).build();
-    public static final ConsumableComponent GIVES_HUNGER = food()
-            .consumeEffect(new ApplyEffectsConsumeEffect(new StatusEffectInstance(StatusEffects.HUNGER, 100, 1), 1F))
+    public static final Consumable GLOW = drink()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0), 1F))
             .build();
 
-    public static ConsumableComponent.Builder food() {
-        return ConsumableComponent.builder().consumeSeconds(1.6F).useAction(UseAction.EAT).sound(SoundEvents.ENTITY_GENERIC_EAT).consumeParticles(true);
+    public static final Consumable CHORUS = drink().onConsume(new TeleportRandomlyConsumeEffect()).build();
+    public static final Consumable GIVES_HUNGER = food()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HUNGER, 100, 1), 1F))
+            .build();
+
+    public static Consumable.Builder food() {
+        return Consumable.builder().consumeSeconds(1.6F).animation(ItemUseAnimation.EAT).sound(SoundEvents.GENERIC_EAT).hasConsumeParticles(true);
     }
 
-    public static ConsumableComponent.Builder drink() {
-        return ConsumableComponent.builder().consumeSeconds(1.6F).useAction(UseAction.DRINK).sound(SoundEvents.ENTITY_GENERIC_DRINK).consumeParticles(false);
+    public static Consumable.Builder drink() {
+        return Consumable.builder().consumeSeconds(1.6F).animation(ItemUseAnimation.DRINK).sound(SoundEvents.GENERIC_DRINK).hasConsumeParticles(false);
     }
 
 }

@@ -2,59 +2,56 @@ package net.flugi.perpetuality.block.custom;
 
 import net.flugi.perpetuality.Perpetuality;
 import net.flugi.perpetuality.block.ModBlocks;
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.Blocks;
-import net.minecraft.block.SugarCaneBlock;
-import net.minecraft.server.world.ServerWorld;
-import net.minecraft.state.StateManager;
-import net.minecraft.state.property.BooleanProperty;
-import net.minecraft.state.property.IntProperty;
-import net.minecraft.state.property.Properties;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Direction;
-import net.minecraft.util.math.Vec3i;
-import net.minecraft.util.math.random.Random;
-import net.minecraft.world.World;
-import net.minecraft.world.WorldView;
-import net.minecraft.world.tick.ScheduledTickView;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.Vec3i;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 
 public class BlackLight extends VerticalConnectingBlock {
 
-    public static final IntProperty AGE = IntProperty.of("age",0,5);
-    public static final BooleanProperty POWERED = BooleanProperty.of("powered");
+    public static final IntegerProperty AGE = IntegerProperty.create("age",0,5);
+    public static final BooleanProperty POWERED = BooleanProperty.create("powered");
     private static final int RANGE = 3 ;
 
 
-    public BlackLight(Settings settings) {
+    public BlackLight(Properties settings) {
         super(settings);
-        this.setDefaultState(this.stateManager.getDefaultState()
-                .with(AGE, 0).with(UP, false).with(DOWN,false).with(POWERED,false));
+        this.registerDefaultState(this.stateDefinition.any()
+                .setValue(AGE, 0).setValue(UP, false).setValue(DOWN,false).setValue(POWERED,false));
     }
 
     @Override
-    protected void randomTick(BlockState state, ServerWorld world, BlockPos pos, Random random) {
-        if (state.get(POWERED)) {
-            int rx = random.nextBetween(-RANGE, RANGE);
-            int ry = random.nextBetween(-RANGE, RANGE);
-            int rz = random.nextBetween(-RANGE, RANGE);
+    protected void randomTick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random) {
+        if (state.getValue(POWERED)) {
+            int rx = random.nextIntBetweenInclusive(-RANGE, RANGE);
+            int ry = random.nextIntBetweenInclusive(-RANGE, RANGE);
+            int rz = random.nextIntBetweenInclusive(-RANGE, RANGE);
 
-            BlockPos targetpos = pos.add(new Vec3i(rx, ry, rz));
+            BlockPos targetpos = pos.offset(new Vec3i(rx, ry, rz));
             BlockState target = world.getBlockState(targetpos);
 
-            int j = state.get(AGE);
+            int j = state.getValue(AGE);
             if (j == 5 ) {
-                if (world.isAir(targetpos)) {
-                    world.setBlockState(pos.add(new Vec3i(rx, ry, rz)), ModBlocks.STIBIC_DUST.getDefaultState());
+                if (world.isEmptyBlock(targetpos)) {
+                    world.setBlockAndUpdate(pos.offset(new Vec3i(rx, ry, rz)), ModBlocks.STIBIC_DUST.defaultBlockState());
 
-                } else if (target.isOf(ModBlocks.STIBIC_DUST)) {
-                    if (target.get(StibicDust.AMOUNT) < 4) {
-                        world.setBlockState(pos.add(new Vec3i(rx, ry, rz)), target.with(StibicDust.AMOUNT, target.get(StibicDust.AMOUNT) + 1));
+                } else if (target.is(ModBlocks.STIBIC_DUST)) {
+                    if (target.getValue(StibicDust.AMOUNT) < 4) {
+                        world.setBlockAndUpdate(pos.offset(new Vec3i(rx, ry, rz)), target.setValue(StibicDust.AMOUNT, target.getValue(StibicDust.AMOUNT) + 1));
                     }
                 }
-                world.setBlockState(pos, state.with(AGE, 0), Block.SKIP_REDRAW_AND_BLOCK_ENTITY_REPLACED_CALLBACK);
+                world.setBlock(pos, state.setValue(AGE, 0), Block.UPDATE_NONE);
             } else {
-                world.setBlockState(pos, state.with(AGE, j + 1), Block.SKIP_REDRAW_AND_BLOCK_ENTITY_REPLACED_CALLBACK);
+                world.setBlock(pos, state.setValue(AGE, j + 1), Block.UPDATE_NONE);
 
             }
         }
@@ -62,46 +59,46 @@ public class BlackLight extends VerticalConnectingBlock {
 
 
     @Override
-    protected BlockState getStateForNeighborUpdate(
+    protected BlockState updateShape(
             BlockState state,
-            WorldView world,
-            ScheduledTickView tickView,
+            LevelReader world,
+            ScheduledTickAccess tickView,
             BlockPos pos,
             Direction direction,
             BlockPos neighborPos,
             BlockState neighborState,
-            Random random
+            RandomSource random
     ) {
 
-        boolean shouldPower = world.getBlockState(pos.down()).emitsRedstonePower();
+        boolean shouldPower = world.getBlockState(pos.below()).isSignalSource();
         //Perpetuality.LOGGER.info(String.valueOf(shouldPower));
-        boolean isDown = world.getBlockState(pos.down()).isOf(this);
-        boolean isUp = world.getBlockState(pos.up()).isOf(this);
+        boolean isDown = world.getBlockState(pos.below()).is(this);
+        boolean isUp = world.getBlockState(pos.above()).is(this);
 
         if (isDown) {
-            shouldPower = world.getBlockState(pos.down()).get(POWERED) || shouldPower;
+            shouldPower = world.getBlockState(pos.below()).getValue(POWERED) || shouldPower;
         }
 
         //if (state.get(DOWN) != isDown && state.get(UP) != isUp && state.get(POWERED) != shouldPower) {
-            return state.with(DOWN,isDown).with(UP,isUp).with(POWERED,shouldPower);
+            return state.setValue(DOWN,isDown).setValue(UP,isUp).setValue(POWERED,shouldPower);
         //}
         //return super.getStateForNeighborUpdate(state, world, tickView, pos, direction, neighborPos, neighborState, random);
     }
 
     @Override
-    protected int getComparatorOutput(BlockState state, World world, BlockPos pos, Direction direction) {
-        if (state.get(POWERED)) {
+    protected int getAnalogOutputSignal(BlockState state, Level world, BlockPos pos, Direction direction) {
+        if (state.getValue(POWERED)) {
             return 15;
         }
         return 0;
     }
     @Override
-    protected boolean hasComparatorOutput(BlockState state) {
+    protected boolean hasAnalogOutputSignal(BlockState state) {
         return true;
     }
 
     @Override
-    protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(AGE).add(UP).add(DOWN).add(POWERED);
     }
 

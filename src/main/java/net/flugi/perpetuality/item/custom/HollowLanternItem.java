@@ -1,25 +1,25 @@
 package net.flugi.perpetuality.item.custom;
 
 import net.flugi.perpetuality.component.ModComponents;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.ActionResult;
-import net.minecraft.util.Hand;
-import net.minecraft.world.World;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 
 public class HollowLanternItem extends Item {
-    public HollowLanternItem(Settings settings) {
+    public HollowLanternItem(Properties settings) {
         super(settings);
     }
 
 
     @Override
-    public ActionResult use(World world, PlayerEntity user, Hand hand) {
-        ItemStack stack = user.getStackInHand(hand);
+    public InteractionResult use(Level world, Player user, InteractionHand hand) {
+        ItemStack stack = user.getItemInHand(hand);
         stack.set(ModComponents.ACTIVE_FLAME, Boolean.FALSE.equals(stack.get(ModComponents.ACTIVE_FLAME)));
-        if (!user.getItemCooldownManager().isCoolingDown(stack)) {
-            user.getItemCooldownManager().set(stack, 8);
+        if (!user.getCooldowns().isOnCooldown(stack)) {
+            user.getCooldowns().addCooldown(stack, 8);
         }
 
         return super.use(world, user, hand);

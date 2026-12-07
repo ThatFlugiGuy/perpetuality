@@ -2,27 +2,26 @@ package net.flugi.perpetuality.recipe;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-
-import net.minecraft.item.ItemStack;
-import net.minecraft.network.RegistryByteBuf;
-import net.minecraft.network.codec.PacketCodec;
-import net.minecraft.network.codec.PacketCodecs;
-import net.minecraft.recipe.Ingredient;
-import net.minecraft.recipe.RecipeSerializer;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeSerializer;
 
 public class PotRecipeCerealiser implements RecipeSerializer<PotRecipe> {
     public static final MapCodec<PotRecipe> CODEC = RecordCodecBuilder.mapCodec(instance ->
             instance.group(
-                    ItemStack.VALIDATED_CODEC.fieldOf("result").forGetter(PotRecipe::getResult),
+                    ItemStack.STRICT_CODEC.fieldOf("result").forGetter(PotRecipe::getResult),
                     Ingredient.CODEC.listOf(1,6).fieldOf("ingredients").forGetter(PotRecipe::getIngredients)
 
             ).apply(instance, PotRecipe::new)
     );
 
-    public static final PacketCodec<RegistryByteBuf, PotRecipe> PACKET_CODEC = PacketCodec.tuple(
-            ItemStack.PACKET_CODEC,
+    public static final StreamCodec<RegistryFriendlyByteBuf, PotRecipe> PACKET_CODEC = StreamCodec.composite(
+            ItemStack.STREAM_CODEC,
             PotRecipe::getResult,
-            Ingredient.PACKET_CODEC.collect(PacketCodecs.toList()),
+            Ingredient.CONTENTS_STREAM_CODEC.apply(ByteBufCodecs.list()),
             PotRecipe::getIngredients,
             PotRecipe::new
     );
@@ -33,7 +32,7 @@ public class PotRecipeCerealiser implements RecipeSerializer<PotRecipe> {
     }
 
     @Override
-    public PacketCodec<RegistryByteBuf, PotRecipe> packetCodec() {
+    public StreamCodec<RegistryFriendlyByteBuf, PotRecipe> streamCodec() {
         return PACKET_CODEC;
     }
 }

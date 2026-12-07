@@ -1,33 +1,32 @@
 package net.flugi.perpetuality.effect;
 
 import net.flugi.perpetuality.attachment.ModDataAttachments;
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.attribute.AttributeContainer;
-import net.minecraft.entity.effect.StatusEffect;
-import net.minecraft.entity.effect.StatusEffectCategory;
-import net.minecraft.entity.effect.StatusEffectInstance;
-import net.minecraft.server.world.ServerWorld;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.NotNull;
 
-public class TrueBlindnessEffect extends StatusEffect {
+public class TrueBlindnessEffect extends MobEffect {
     protected TrueBlindnessEffect() {
-        super(StatusEffectCategory.NEUTRAL, 0x000000);
+        super(MobEffectCategory.NEUTRAL, 0x000000);
     }
 
 
 
     @Override
-    public boolean canApplyUpdateEffect(int duration, int amplifier) {
-        return super.canApplyUpdateEffect(duration, amplifier);
+    public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
+        return super.shouldApplyEffectTickThisTick(duration, amplifier);
     }
 
     @Override
-    public boolean applyUpdateEffect(ServerWorld world, LivingEntity entity, int amplifier) {
-        return super.applyUpdateEffect(world, entity, amplifier);
+    public boolean applyEffectTick(ServerLevel world, LivingEntity entity, int amplifier) {
+        return super.applyEffectTick(world, entity, amplifier);
     }
 
     @Override
-    public void onEffectAdded(StatusEffectInstance effectInstance, @NotNull LivingEntity entity) {
+    public void onEffectAdded(MobEffectInstance effectInstance, @NotNull LivingEntity entity) {
 
         entity.setAttached(ModDataAttachments.INSIGHT,true);
 
@@ -35,7 +34,7 @@ public class TrueBlindnessEffect extends StatusEffect {
     }
 
     @Override
-    public void onEffectRemoved(StatusEffectInstance effectInstance, @NotNull LivingEntity entity) {
+    public void onEffectRemoved(MobEffectInstance effectInstance, @NotNull LivingEntity entity) {
 
 
         entity.setAttached(ModDataAttachments.INSIGHT,false);

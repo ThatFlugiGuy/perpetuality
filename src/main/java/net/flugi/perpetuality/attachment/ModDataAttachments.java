@@ -6,12 +6,7 @@ import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.flugi.perpetuality.Perpetuality;
-import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.client.world.ClientWorld;
-import net.minecraft.network.RegistryByteBuf;
-import net.minecraft.network.codec.PacketCodec;
-import net.minecraft.network.codec.PacketCodecs;
-import net.minecraft.util.dynamic.Codecs;
+import net.minecraft.network.codec.ByteBufCodecs;
 
 public class ModDataAttachments {
 
@@ -21,14 +16,14 @@ public class ModDataAttachments {
                     .initializer(() -> false)
                     .persistent(Codec.BOOL)
                     .syncWith(
-                            PacketCodecs.BOOLEAN,
+                            ByteBufCodecs.BOOL,
                             AttachmentSyncPredicate.targetOnly()
                     )
     );
 
     public static final AttachmentType<Integer> FUN = AttachmentRegistry.create(
             Perpetuality.id("fun"),
-            builder -> builder.syncWith(PacketCodecs.INTEGER, AttachmentSyncPredicate.all()).persistent(Codec.INT).copyOnDeath()
+            builder -> builder.syncWith(ByteBufCodecs.INT, AttachmentSyncPredicate.all()).persistent(Codec.INT).copyOnDeath()
     );
 
 

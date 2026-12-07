@@ -2,13 +2,16 @@ package net.flugi.perpetuality.recipe;
 
 
 
-import net.minecraft.item.ItemStack;
-import net.minecraft.recipe.*;
-import net.minecraft.recipe.book.RecipeBookCategory;
-import net.minecraft.registry.RegistryWrapper;
-import net.minecraft.world.World;
-
-
+import net.minecraft.core.HolderLookup;
+import net.minecraft.world.item.crafting.Recipe.*;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.PlacementInfo;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeBookCategory;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.Level;
 import java.util.List;
 
 public class PotRecipe implements Recipe<PotRecipeInput> {
@@ -32,7 +35,7 @@ public class PotRecipe implements Recipe<PotRecipeInput> {
     }
 
     @Override
-    public boolean matches(PotRecipeInput input, World world) {
+    public boolean matches(PotRecipeInput input, Level world) {
         // probably not the best way to do it but, it works soooooo
         // feel free to find a better solution if you want :sob:
 
@@ -50,7 +53,7 @@ public class PotRecipe implements Recipe<PotRecipeInput> {
         if (ingredients.size() == 1) {
             conditionmet = false;
             for (int i = 0; i < input.size(); i++) {
-                conditionmet = conditionmet || ingredients.getFirst().test(input.getStackInSlot(i));
+                conditionmet = conditionmet || ingredients.getFirst().test(input.getItem(i));
             }
             return conditionmet;
         }
@@ -59,7 +62,7 @@ public class PotRecipe implements Recipe<PotRecipeInput> {
             conditionmet = false;
             for (int i = 0; i < input.size(); i++) {
 
-                conditionmet = conditionmet || condition.test(input.getStackInSlot(i));
+                conditionmet = conditionmet || condition.test(input.getItem(i));
             }
             should = should && conditionmet;
         }
@@ -67,9 +70,11 @@ public class PotRecipe implements Recipe<PotRecipeInput> {
     }
 
     @Override
-    public ItemStack craft(PotRecipeInput input, RegistryWrapper.WrapperLookup registries) {
+    public ItemStack assemble(PotRecipeInput recipeInput, HolderLookup.Provider provider) {
         return result.copy();
     }
+
+
 
     @Override
     public RecipeSerializer<? extends Recipe<PotRecipeInput>> getSerializer() {
@@ -82,17 +87,17 @@ public class PotRecipe implements Recipe<PotRecipeInput> {
     }
 
     @Override
-    public RecipeBookCategory getRecipeBookCategory() {
+    public RecipeBookCategory recipeBookCategory() {
         return null;
     }
 
     @Override
-    public IngredientPlacement getIngredientPlacement() {
-        return IngredientPlacement.NONE;
+    public PlacementInfo placementInfo() {
+        return PlacementInfo.NOT_PLACEABLE;
     }
 
     @Override
-    public boolean isIgnoredInRecipeBook() {
+    public boolean isSpecial() {
         return true;
     }
 

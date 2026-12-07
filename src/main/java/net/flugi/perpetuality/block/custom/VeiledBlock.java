@@ -1,19 +1,23 @@
 package net.flugi.perpetuality.block.custom;
 
 
-import net.minecraft.block.*;
-import net.minecraft.block.entity.ShulkerBoxBlockEntity;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.shape.VoxelShape;
-import net.minecraft.util.shape.VoxelShapes;
-import net.minecraft.world.BlockView;
-
+import net.minecraft.world.level.block.Block.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.TransparentBlock;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
 public class VeiledBlock extends TransparentBlock {
 
-    public static Function<Settings, Block> of(boolean hidden) {
+    public static Function<Properties, Block> of(boolean hidden) {
         return settings -> new VeiledBlock(settings, hidden);
     }
 
@@ -23,11 +27,11 @@ public class VeiledBlock extends TransparentBlock {
 
     //:: CONTRADICTORY :://
 
-    public VeiledBlock(Settings settings, boolean hidden) {
+    public VeiledBlock(Properties settings, boolean hidden) {
         super(settings
-                .suffocates(VeiledBlock.SUFFOCATION_PREDICATE)
-                .blockVision(VeiledBlock.SUFFOCATION_PREDICATE)
-                .nonOpaque()
+                .isSuffocating(VeiledBlock.SUFFOCATION_PREDICATE)
+                .isViewBlocking(VeiledBlock.SUFFOCATION_PREDICATE)
+                .noOcclusion()
         );
         this.hidden = hidden;
     }
@@ -35,19 +39,19 @@ public class VeiledBlock extends TransparentBlock {
     public static Supplier<Boolean> solid = () -> false;
 
     @Override
-    protected VoxelShape getCollisionShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
+    protected VoxelShape getCollisionShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         if ((!solid.get() ^ hidden)) {
-            return VoxelShapes.fullCube();
+            return Shapes.block();
         }
-        return VoxelShapes.empty();
+        return Shapes.empty();
     }
 
     @Override
-    protected VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
+    protected VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
         if (!solid.get() ^ hidden) {
-            return VoxelShapes.fullCube();
+            return Shapes.block();
         }
-        return VoxelShapes.empty();
+        return Shapes.empty();
     }
 
     /*@Override
@@ -63,13 +67,13 @@ public class VeiledBlock extends TransparentBlock {
     }
     */
 
-    public static Function<BlockState, BlockRenderType> cb = null;
+    public static Function<BlockState, RenderShape> cb = null;
 
-    public static final AbstractBlock.ContextPredicate SUFFOCATION_PREDICATE = (state, world, pos) -> solid.get();
+    public static final BlockBehaviour.StatePredicate SUFFOCATION_PREDICATE = (state, world, pos) -> solid.get();
 
     @Override
-    protected BlockRenderType getRenderType(BlockState state) {
-        cb = STATE -> solid.get() ^ hidden ? BlockRenderType.INVISIBLE : BlockRenderType.MODEL;
+    protected RenderShape getRenderShape(BlockState state) {
+        cb = STATE -> solid.get() ^ hidden ? RenderShape.INVISIBLE : RenderShape.MODEL;
         return cb.apply(state);
     }
 

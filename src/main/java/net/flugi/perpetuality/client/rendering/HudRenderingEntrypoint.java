@@ -6,15 +6,13 @@ import net.flugi.perpetuality.Perpetuality;
 import net.flugi.perpetuality.attachment.Focus;
 import net.flugi.perpetuality.attachment.ModDataAttachments;
 import net.flugi.perpetuality.effect.ModEffects;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.gl.RenderPipelines;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.render.RenderTickCounter;
-import net.minecraft.client.sound.SoundInstance;
-import net.minecraft.sound.SoundEvents;
-import net.minecraft.util.Identifier;
+import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.ARGB;
 import net.minecraft.util.Util;
-import net.minecraft.util.math.ColorHelper;
 
 public class HudRenderingEntrypoint {
 
@@ -28,13 +26,13 @@ public class HudRenderingEntrypoint {
         HudElementRegistry.addLast(Perpetuality.id("nice_warning"),HudRenderingEntrypoint::renderWarn);
     }
 
-    private static void renderBlindness(DrawContext graphics, RenderTickCounter tickCounter) {
-        if (Perpetuality.self().hasStatusEffect(ModEffects.TRUE_BLINDNESS) && !Focus.get(Perpetuality.self()).getFocused()) {
-            graphics.fill(0,0, graphics.getScaledWindowWidth(), graphics.getScaledWindowHeight(), 0x88000000);
+    private static void renderBlindness(GuiGraphics graphics, DeltaTracker tickCounter) {
+        if (Perpetuality.self().hasEffect(ModEffects.TRUE_BLINDNESS) && !Focus.get(Perpetuality.self()).getFocused()) {
+            graphics.fill(0,0, graphics.guiWidth(), graphics.guiHeight(), 0x88000000);
         }
     }
 
-    private static void renderWarn(DrawContext graphics, RenderTickCounter tickCounter) {
+    private static void renderWarn(GuiGraphics graphics, DeltaTracker tickCounter) {
         if (IMTRYING) {
             WARNOPACITY = 100;
             IMTRYING = false;
@@ -42,19 +40,19 @@ public class HudRenderingEntrypoint {
         if (WARNOPACITY >0) {
             WARNOPACITY--;
             Identifier fuckyou = Perpetuality.id("textures/gui/fuckyou.png");
-            int width = graphics.getScaledWindowWidth(), height = graphics.getScaledWindowHeight();
+            int width = graphics.guiWidth(), height = graphics.guiHeight();
 
-            graphics.drawTexture(RenderPipelines.GUI_TEXTURED, fuckyou, 0, 0, 0, 0, width, height, width, height,
-                    width, height, ColorHelper.fromFloats(WARNOPACITY / 100f, 1f, 1f, 1f));
+            graphics.blit(RenderPipelines.GUI_TEXTURED, fuckyou, 0, 0, 0, 0, width, height, width, height,
+                    width, height, ARGB.colorFromFloat(WARNOPACITY / 100f, 1f, 1f, 1f));
         }
 
     }
 
-    private static void renderFocus(DrawContext graphics, RenderTickCounter tickCounter) {
-        MinecraftClient client = MinecraftClient.getInstance();
+    private static void renderFocus(GuiGraphics graphics, DeltaTracker tickCounter) {
+        Minecraft client = Minecraft.getInstance();
         if (Focus.get(client.player).getCurrentFocus()< Focus.get(client.player).getMaxFocus() ) {
-            int centerx = graphics.getScaledWindowWidth()/2;
-            int centery = graphics.getScaledWindowHeight()/2;
+            int centerx = graphics.guiWidth()/2;
+            int centery = graphics.guiHeight()/2;
             int focus = Focus.get(client.player).getCurrentFocus();
             float maxfocus = Focus.get(client.player).getMaxFocus();
             //Perpetuality.LOGGER.info(String.valueOf(focus)+ " / " +String.valueOf(maxfocus));
@@ -71,35 +69,35 @@ public class HudRenderingEntrypoint {
             //Perpetuality.LOGGER.info(String.valueOf( midwone ));
             //Perpetuality.LOGGER.info(String.valueOf(midw2));
 
-            graphics.drawTexture(RenderPipelines.CROSSHAIR,texture,
+            graphics.blit(RenderPipelines.CROSSHAIR,texture,
                     centerx-16,centery, 0,cage_v,cwidth,cheight,cwidth,cheight,
                     64,64);
 
-            graphics.drawTexture(RenderPipelines.GUI_TEXTURED,texture,
+            graphics.blit(RenderPipelines.GUI_TEXTURED,texture,
                     centerx-13,centery, 0,0,midw,midh,midw,midh,
                     64,64);
 
-            graphics.drawTexture(RenderPipelines.GUI_TEXTURED,texture,
+            graphics.blit(RenderPipelines.GUI_TEXTURED,texture,
                     centerx-16,centery, 0,spike_v,cwidth,cheight,cwidth,cheight,
                     64,64);
 
 
-            graphics.drawTexture(RenderPipelines.CROSSHAIR,texture,
+            graphics.blit(RenderPipelines.CROSSHAIR,texture,
                     centerx-16,centery+20, 0,cage_v,cwidth,cheight,cwidth,cheight,
                     64,64);
 
 
             //half 1
-            graphics.drawTexture(RenderPipelines.GUI_TEXTURED,texture,
+            graphics.blit(RenderPipelines.GUI_TEXTURED,texture,
                     centerx-13,centery+20, 0,0,midwone,midwone,midwone,midwone,
                     64,64);
             // half two
-            graphics.drawTexture(RenderPipelines.GUI_TEXTURED,texture,
+            graphics.blit(RenderPipelines.GUI_TEXTURED,texture,
                     centerx,centery+20 +(12-midwtwo), 13,12-midwtwo, midwtwo,midwtwo,midwtwo,midwtwo,
                     64,64);
 
 
-            graphics.drawTexture(RenderPipelines.GUI_TEXTURED,texture,
+            graphics.blit(RenderPipelines.GUI_TEXTURED,texture,
                     centerx-16,centery+20, 0,spike_v,cwidth,cheight,cwidth,cheight,
                     64,64);
 

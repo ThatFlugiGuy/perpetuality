@@ -4,34 +4,33 @@ package net.flugi.perpetuality.datagen;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
 import net.flugi.perpetuality.Perpetuality;
-import net.minecraft.item.Item;
-import net.minecraft.item.Items;
-import net.minecraft.registry.RegistryKeys;
-import net.minecraft.registry.RegistryWrapper;
-import net.minecraft.registry.tag.TagKey;
-import net.minecraft.util.Identifier;
-
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import java.util.concurrent.CompletableFuture;
 public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
 
-    public static final TagKey<Item> STEW_INGREDIENTS = TagKey.of(RegistryKeys.ITEM, Identifier.of(Perpetuality.MOD_ID, "stew_ingredients"));
-    public static final TagKey<Item> MEATS = TagKey.of(RegistryKeys.ITEM, Identifier.of(Perpetuality.MOD_ID,"meats"));
-    public static final TagKey<Item> VEGETABLES = TagKey.of(RegistryKeys.ITEM, Identifier.of(Perpetuality.MOD_ID, "vegetables"));
-    public static final TagKey<Item> FRUITS = TagKey.of(RegistryKeys.ITEM, Identifier.of(Perpetuality.MOD_ID, "fruits"));
-    public static final TagKey<Item> MUSHROOMS = TagKey.of(RegistryKeys.ITEM, Identifier.of(Perpetuality.MOD_ID, "mushrooms"));
+    public static final TagKey<Item> STEW_INGREDIENTS = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(Perpetuality.MOD_ID, "stew_ingredients"));
+    public static final TagKey<Item> MEATS = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(Perpetuality.MOD_ID,"meats"));
+    public static final TagKey<Item> VEGETABLES = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(Perpetuality.MOD_ID, "vegetables"));
+    public static final TagKey<Item> FRUITS = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(Perpetuality.MOD_ID, "fruits"));
+    public static final TagKey<Item> MUSHROOMS = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(Perpetuality.MOD_ID, "mushrooms"));
 
     //tag with dirt in it
-    public static final TagKey<Item> TAGLASSO = TagKey.of(RegistryKeys.ITEM, Identifier.of(Perpetuality.MOD_ID, "taglasso"));
+    public static final TagKey<Item> TAGLASSO = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(Perpetuality.MOD_ID, "taglasso"));
 
     //stew ruiner ingredients
-    public static final TagKey<Item> AWHELLNAWDONTPUTTHISINYOURSTEW = TagKey.of(RegistryKeys.ITEM, Identifier.of(Perpetuality.MOD_ID, "awhellnawdontputthisinyourstew"));
+    public static final TagKey<Item> AWHELLNAWDONTPUTTHISINYOURSTEW = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(Perpetuality.MOD_ID, "awhellnawdontputthisinyourstew"));
 
-    public ModItemTagProvider(FabricDataOutput output, CompletableFuture<RegistryWrapper.WrapperLookup> registriesFuture) {
+    public ModItemTagProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
         super(output, registriesFuture);
     }
 
     @Override
-    protected void configure(RegistryWrapper.WrapperLookup wrapperLookup) {
+    protected void addTags(HolderLookup.Provider wrapperLookup) {
 
         valueLookupBuilder(MEATS)
                 .add(Items.BEEF)
