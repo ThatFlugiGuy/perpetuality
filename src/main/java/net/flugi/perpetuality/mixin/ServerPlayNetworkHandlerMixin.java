@@ -14,9 +14,9 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(ServerGamePacketListenerImpl.class)
 public class ServerPlayNetworkHandlerMixin {
 
-    @ModifyExpressionValue(
+    @WrapOperation(
             method = "handleMovePlayer",
-            at = @At(value = "FIELD", target = "Lnet/minecraft/server/level/ServerPlayer;noClip:Z")
+            at = @At(value = "FIELD", target = "Lnet/minecraft/server/level/ServerPlayer;noPhysics:Z")
     )
     public boolean backroomcaptainclark(ServerPlayer instance, Operation<Boolean> original) {
         return instance.getAttachedOrCreate(ModDataAttachments.INSIGHT) || instance.gameMode() == GameType.SPECTATOR;
