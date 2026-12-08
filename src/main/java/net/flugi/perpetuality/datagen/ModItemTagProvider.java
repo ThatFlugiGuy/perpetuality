@@ -1,8 +1,8 @@
 package net.flugi.perpetuality.datagen;
 
 
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.flugi.perpetuality.Perpetuality;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -11,7 +11,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import java.util.concurrent.CompletableFuture;
-public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
+public class ModItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 
     public static final TagKey<Item> STEW_INGREDIENTS = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(Perpetuality.MOD_ID, "stew_ingredients"));
     public static final TagKey<Item> MEATS = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(Perpetuality.MOD_ID,"meats"));
@@ -25,7 +25,7 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
     //stew ruiner ingredients
     public static final TagKey<Item> AWHELLNAWDONTPUTTHISINYOURSTEW = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(Perpetuality.MOD_ID, "awhellnawdontputthisinyourstew"));
 
-    public ModItemTagProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+    public ModItemTagProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
         super(output, registriesFuture);
     }
 

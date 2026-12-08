@@ -2,8 +2,11 @@ package net.flugi.perpetuality.recipe;
 
 
 
-import net.minecraft.core.HolderLookup;
-import net.minecraft.world.item.crafting.Recipe.*;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.PlacementInfo;
@@ -69,18 +72,16 @@ public class PotRecipe implements Recipe<PotRecipeInput> {
         return should;
     }
 
+
     @Override
-    public ItemStack assemble(PotRecipeInput recipeInput, HolderLookup.Provider provider) {
+    public ItemStack assemble(PotRecipeInput recipeInput) {
         return result.copy();
     }
 
 
 
     @Override
-    public RecipeSerializer<? extends Recipe<PotRecipeInput>> getSerializer() {
-        return ModRecipes.POT_RECIPE_SERIALIZER;
-    }
-
+    public RecipeSerializer<? extends Recipe<PotRecipeInput>> getSerializer() { return ModRecipes.POT_RECIPE_SERIALIZER; }
     @Override
     public RecipeType<? extends Recipe<PotRecipeInput>> getType() {
         return ModRecipes.POT_RECIPE_TYPE;
@@ -101,9 +102,29 @@ public class PotRecipe implements Recipe<PotRecipeInput> {
         return true;
     }
 
+    @Override
+    public boolean showNotification() {return false;}
 
+    @Override
+    public String group() {
+        return "pot";
+    }
 
+    public static final MapCodec<PotRecipe> CODEC = RecordCodecBuilder.mapCodec(instance ->
+            instance.group(
+                    ItemStack.CODEC.fieldOf("result").forGetter(PotRecipe::getResult),
+                    Ingredient.CODEC.listOf(1,6).fieldOf("ingredients").forGetter(PotRecipe::getIngredients)
 
+            ).apply(instance, PotRecipe::new)
+    );
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, PotRecipe> STREAM_CODEC = StreamCodec.composite(
+            ItemStack.STREAM_CODEC,
+            PotRecipe::getResult,
+            Ingredient.CONTENTS_STREAM_CODEC.apply(ByteBufCodecs.list()),
+            PotRecipe::getIngredients,
+            PotRecipe::new
+    );
 
 
 

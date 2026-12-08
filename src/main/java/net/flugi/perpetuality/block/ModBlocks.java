@@ -1,6 +1,6 @@
 package net.flugi.perpetuality.block;
 
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.flugi.perpetuality.Perpetuality;
 import net.flugi.perpetuality.block.custom.BlackLight;
 import net.flugi.perpetuality.block.custom.PotBlock;
@@ -92,7 +92,7 @@ public class ModBlocks {
 
     public static void initialize() {
 
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS)
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS)
                 .register((itemGroup) -> {
                     itemGroup.accept(ModBlocks.PARADIGM.asItem());
                 });

@@ -1,6 +1,7 @@
 package net.flugi.perpetuality.mixin;
 
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.flugi.perpetuality.attachment.ModDataAttachments;
@@ -13,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(ServerGamePacketListenerImpl.class)
 public class ServerPlayNetworkHandlerMixin {
 
-    @WrapOperation(
+    @ModifyExpressionValue(
             method = "handleMovePlayer",
             at = @At(value = "FIELD", target = "Lnet/minecraft/server/level/ServerPlayer;noClip:Z")
     )

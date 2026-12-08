@@ -1,7 +1,7 @@
 package net.flugi.perpetuality.item;
 
-import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.flugi.perpetuality.Perpetuality;
 import net.flugi.perpetuality.block.ModBlocks;
 import net.flugi.perpetuality.component.ModComponents;
@@ -11,9 +11,7 @@ import net.flugi.perpetuality.item.custom.HollowLanternItem;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.world.item.Item.*;
 import net.minecraft.network.chat.Component;
-import net.minecraft.core.Registry.*;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
@@ -92,7 +90,7 @@ public class ModItems {
     public static final ResourceKey<CreativeModeTab> PERPETUALITY_CREATIVE_TAB_KEY = ResourceKey.create(
             BuiltInRegistries.CREATIVE_MODE_TAB.key(), Identifier.fromNamespaceAndPath(Perpetuality.MOD_ID, "perpetuality_items")
     );
-    public static final CreativeModeTab PERPETUALITY_CREATIVE_TAB = FabricItemGroup.builder()
+    public static final CreativeModeTab PERPETUALITY_CREATIVE_TAB = FabricCreativeModeTab.builder()
             .icon(()-> new ItemStack(ModItems.PERPETUAL_STEW))
             .title(Component.translatable("itemGroup.perpetuality"))
             .displayItems((((displayContext, entries) -> {
@@ -128,7 +126,7 @@ public class ModItems {
 
     public static  void  initialize() {
 
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FOOD_AND_DRINKS)
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS)
                 .register((itemGroup) -> {
                     itemGroup.accept(ModItems.PERPETUAL_STEW);
                     itemGroup.accept(ModItems.VEGETABLE_STEW);

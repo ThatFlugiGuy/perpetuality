@@ -8,7 +8,7 @@ import net.flugi.perpetuality.attachment.ModDataAttachments;
 import net.flugi.perpetuality.effect.ModEffects;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -26,13 +26,13 @@ public class HudRenderingEntrypoint {
         HudElementRegistry.addLast(Perpetuality.id("nice_warning"),HudRenderingEntrypoint::renderWarn);
     }
 
-    private static void renderBlindness(GuiGraphics graphics, DeltaTracker tickCounter) {
+    private static void renderBlindness(GuiGraphicsExtractor graphics, DeltaTracker tickCounter) {
         if (Perpetuality.self().hasEffect(ModEffects.TRUE_BLINDNESS) && !Focus.get(Perpetuality.self()).getFocused()) {
             graphics.fill(0,0, graphics.guiWidth(), graphics.guiHeight(), 0x88000000);
         }
     }
 
-    private static void renderWarn(GuiGraphics graphics, DeltaTracker tickCounter) {
+    private static void renderWarn(GuiGraphicsExtractor graphics, DeltaTracker tickCounter) {
         if (IMTRYING) {
             WARNOPACITY = 100;
             IMTRYING = false;
@@ -48,7 +48,7 @@ public class HudRenderingEntrypoint {
 
     }
 
-    private static void renderFocus(GuiGraphics graphics, DeltaTracker tickCounter) {
+    private static void renderFocus(GuiGraphicsExtractor graphics, DeltaTracker tickCounter) {
         Minecraft client = Minecraft.getInstance();
         if (Focus.get(client.player).getCurrentFocus()< Focus.get(client.player).getMaxFocus() ) {
             int centerx = graphics.guiWidth()/2;

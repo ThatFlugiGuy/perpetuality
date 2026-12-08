@@ -68,7 +68,7 @@ public boolean collectStew(@Nullable LivingEntity entity, ItemStack heldStack, S
 
     if (recipe.isPresent()) {
 
-        entity.handleExtraItemsCreatedOnUse(recipe.get().value().assemble(recipeInput, serverWorld.registryAccess()));
+        entity.handleExtraItemsCreatedOnUse(recipe.get().value().assemble(recipeInput));
     }
     else {
         entity.handleExtraItemsCreatedOnUse(new ItemStack(ModItems.PERPETUAL_STEW));
