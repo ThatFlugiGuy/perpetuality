@@ -1,9 +1,0 @@
-{
-  "type": "perpetuality:pot",
-  "ingredients": [
-    "#perpetuality:meats"
-  ],
-  "result": {
-    "id": "perpetuality:meat_stew"
-  }
-}

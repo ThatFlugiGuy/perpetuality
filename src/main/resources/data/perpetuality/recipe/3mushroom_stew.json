@@ -1,9 +1,0 @@
-{
-  "type": "perpetuality:pot",
-  "ingredients": [
-    "#perpetuality:mushrooms"
-  ],
-  "result": {
-    "id": "minecraft:mushroom_stew"
-  }
-}

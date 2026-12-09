@@ -9,6 +9,7 @@ import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.TransparentBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -30,7 +31,7 @@ public class VeiledBlock extends TransparentBlock {
     public VeiledBlock(Properties settings, boolean hidden) {
         super(settings
                 .isSuffocating(VeiledBlock.SUFFOCATION_PREDICATE)
-                .isViewBlocking(VeiledBlock.SUFFOCATION_PREDICATE)
+                .isViewBlocking(VeiledBlock.VIEWBLOCK_PREDICATE)
                 .noOcclusion()
         );
         this.hidden = hidden;
@@ -70,7 +71,7 @@ public class VeiledBlock extends TransparentBlock {
     public static Function<BlockState, RenderShape> cb = null;
 
     public static final BlockBehaviour.StatePredicate SUFFOCATION_PREDICATE = (state, world, pos) -> solid.get();
-
+    public static final BlockBehaviour.StateArgumentPredicate<AABB> VIEWBLOCK_PREDICATE = (state, level, pos, var4) -> solid.get();
     @Override
     protected RenderShape getRenderShape(BlockState state) {
         cb = STATE -> solid.get() ^ hidden ? RenderShape.INVISIBLE : RenderShape.MODEL;

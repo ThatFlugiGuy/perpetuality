@@ -77,8 +77,10 @@ public class PerpetualityClient implements ClientModInitializer {
 
             if (hasInsight != Perpetuality.self().getAttachedOrCreate(ModDataAttachments.INSIGHT)) {
 
-                client.levelRenderer.allChanged();
-
+                //client.levelRenderer.allChanged();
+                //assert client.level != null;
+                //client.levelRenderer.invalidateCompiledGeometry(client.level,client.options,client.gameRenderer.mainCamera(),client.getBlockColors());
+                //client.levelRenderer.resetLevelRenderData();
                 hasInsight = Perpetuality.self().getAttachedOrCreate(ModDataAttachments.INSIGHT);
             }
 

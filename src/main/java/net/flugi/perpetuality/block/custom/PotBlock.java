@@ -61,11 +61,11 @@ public class PotBlock extends BaseEntityBlock {
         registerDefaultState(defaultBlockState().setValue(LEVEL, 0));
         registerDefaultState(defaultBlockState().setValue(WATER, false));
     }
-
+    /*
     @Override
     protected MapCodec<? extends BaseEntityBlock> codec() {
         return simpleCodec(PotBlock::new);
-    }
+    }*/
 
     @Nullable
     @Override

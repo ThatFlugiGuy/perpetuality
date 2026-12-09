@@ -20,7 +20,7 @@ public class StibicDust extends VeiledBlock{
     public StibicDust(Properties settings) {
         super(settings
                   .isSuffocating(Blocks::never)
-                  .isViewBlocking(Blocks::never)
+                  .isViewBlocking((state, level, pos, var4) -> true)
                   .noOcclusion()
 
                 , true);

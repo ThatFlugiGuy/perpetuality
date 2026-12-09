@@ -27,9 +27,6 @@ public class ModBlocks {
             "paradigm",
             VeiledBlock.of(true),
             BlockBehaviour.Properties.of()
-                    .isSuffocating(VeiledBlock.SUFFOCATION_PREDICATE)
-                    .isViewBlocking(VeiledBlock.SUFFOCATION_PREDICATE)
-                    .noOcclusion()
                     .strength(0.5f)
                     , true
     );
@@ -38,9 +35,6 @@ public class ModBlocks {
             "simulacrum",
             VeiledBlock.of(false),
             BlockBehaviour.Properties.of()
-                    .isSuffocating(VeiledBlock.SUFFOCATION_PREDICATE)
-                    .isViewBlocking(VeiledBlock.SUFFOCATION_PREDICATE)
-                    .noOcclusion()
                     .strength(0.5f)
             , true
     );
