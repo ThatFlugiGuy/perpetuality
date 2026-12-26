@@ -9,16 +9,21 @@ import net.flugi.perpetuality.effect.ModEffects;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.Hud;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Util;
-
 public class HudRenderingEntrypoint {
 
     public static Boolean IMTRYING = false;
     public static Integer WARNOPACITY = 0;
+    public static Integer BLINDOPACITY = 0;
     public static void init () {
+
+
+
+
 
         //HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, Perpetuality.id("before_chat"), HudRenderingEntrypoint::render);
         HudElementRegistry.addFirst(Perpetuality.id("true_blindness"),HudRenderingEntrypoint::renderBlindness);
@@ -27,8 +32,12 @@ public class HudRenderingEntrypoint {
     }
 
     private static void renderBlindness(GuiGraphicsExtractor graphics, DeltaTracker tickCounter) {
-        if (Perpetuality.self().hasEffect(ModEffects.TRUE_BLINDNESS) && !Focus.get(Perpetuality.self()).getFocused()) {
-            graphics.fill(0,0, graphics.guiWidth(), graphics.guiHeight(), 0x88000000);
+        graphics.fill(0,0, graphics.guiWidth(), graphics.guiHeight(),
+                ARGB.colorFromFloat(BLINDOPACITY / 10f, 0f, 0f, 0f));
+        if (Perpetuality.self().hasEffect(ModEffects.TRUE_BLINDNESS) && !Focus.get(Perpetuality.self()).getFocused() ) {
+            if (BLINDOPACITY<9) {BLINDOPACITY+=1;} else {BLINDOPACITY=10;}
+        } else if (BLINDOPACITY>0) {
+            BLINDOPACITY-=1;
         }
     }
 

@@ -20,6 +20,7 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
+import net.minecraft.client.renderer.extract.LevelExtractor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.state.BlockState;
@@ -76,13 +77,10 @@ public class PerpetualityClient implements ClientModInitializer {
         ClientTickEvents.END_LEVEL_TICK.register(world -> {
 
             if (hasInsight != Perpetuality.self().getAttachedOrCreate(ModDataAttachments.INSIGHT)) {
-
-                //client.levelRenderer.allChanged();
-                //assert client.level != null;
-                //client.levelRenderer.invalidateCompiledGeometry(client.level,client.options,client.gameRenderer.mainCamera(),client.getBlockColors());
-                //client.levelRenderer.resetLevelRenderData();
+                client.levelExtractor.allChanged();
                 hasInsight = Perpetuality.self().getAttachedOrCreate(ModDataAttachments.INSIGHT);
             }
+            Perpetuality.LOGGER.info(String.valueOf(client.gui.hud.isHidden()));
 
         });
 
